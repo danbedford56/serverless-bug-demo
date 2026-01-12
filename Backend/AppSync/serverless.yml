@@ -1,0 +1,16 @@
+service: bug-demo
+
+provider:
+  name: aws
+
+appSync:
+  name: BUG-Demo-${sls:stage}
+  schema: 
+    - TestSchema/*.graphql
+  authentication:
+    type: API_KEY
+  additionalAuthentications:
+    - type: AWS_IAM
+  dataSources:
+    NONE:
+      type: NONE

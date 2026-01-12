@@ -1,0 +1,224 @@
+{
+  "C:\\Users\\danie\\OneDrive\\Desktop\\TEST\\Backend\\AppSync\\serverless.yml": {
+    "versionFramework": "4.30.0",
+    "servicePath": "C:\\Users\\danie\\OneDrive\\Desktop\\TEST\\Backend\\AppSync\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "clio-appsync-api-debug",
+      "provider": {
+        "name": "aws",
+        "stage": "staging",
+        "region": "eu-west-2",
+        "versionFunctions": true,
+        "compiledCloudFormationTemplate": {
+          "AWSTemplateFormatVersion": "2010-09-09",
+          "Description": "The AWS CloudFormation template for this Serverless application",
+          "Resources": {
+            "GraphQlApi": {
+              "Type": "AWS::AppSync::GraphQLApi",
+              "Properties": {
+                "Name": "BUG-Demo-staging",
+                "XrayEnabled": false,
+                "AuthenticationType": "API_KEY",
+                "AdditionalAuthenticationProviders": [
+                  {
+                    "AuthenticationType": "AWS_IAM"
+                  }
+                ]
+              }
+            },
+            "GraphQlSchema": {
+              "Type": "AWS::AppSync::GraphQLSchema",
+              "Properties": {
+                "Definition": "",
+                "ApiId": {
+                  "Fn::GetAtt": [
+                    "GraphQlApi",
+                    "ApiId"
+                  ]
+                }
+              }
+            },
+            "GraphQlDsNONE": {
+              "Type": "AWS::AppSync::DataSource",
+              "Properties": {
+                "ApiId": {
+                  "Fn::GetAtt": [
+                    "GraphQlApi",
+                    "ApiId"
+                  ]
+                },
+                "Name": "NONE",
+                "Type": "NONE"
+              }
+            }
+          },
+          "Outputs": {
+            "ServerlessDeploymentBucketName": {
+              "Value": "serverless-framework-deployments-eu-west-2-b410a5bb-dd35",
+              "Export": {
+                "Name": "sls-clio-appsync-api-debug-staging-ServerlessDeploymentBucketName"
+              }
+            }
+          }
+        }
+      },
+      "appSync": {
+        "name": "BUG-Demo-staging",
+        "schema": [
+          "TestSchema/*.graphql"
+        ],
+        "authentication": {
+          "type": "API_KEY"
+        },
+        "additionalAuthentications": [
+          {
+            "type": "AWS_IAM"
+          }
+        ],
+        "dataSources": {
+          "NONE": {
+            "type": "NONE"
+          }
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "stage": "staging",
+      "region": "eu-west-2",
+      "versionFunctions": true,
+      "compiledCloudFormationTemplate": {
+        "AWSTemplateFormatVersion": "2010-09-09",
+        "Description": "The AWS CloudFormation template for this Serverless application",
+        "Resources": {
+          "GraphQlApi": {
+            "Type": "AWS::AppSync::GraphQLApi",
+            "Properties": {
+              "Name": "BUG-Demo-staging",
+              "XrayEnabled": false,
+              "AuthenticationType": "API_KEY",
+              "AdditionalAuthenticationProviders": [
+                {
+                  "AuthenticationType": "AWS_IAM"
+                }
+              ]
+            }
+          },
+          "GraphQlSchema": {
+            "Type": "AWS::AppSync::GraphQLSchema",
+            "Properties": {
+              "Definition": "",
+              "ApiId": {
+                "Fn::GetAtt": [
+                  "GraphQlApi",
+                  "ApiId"
+                ]
+              }
+            }
+          },
+          "GraphQlDsNONE": {
+            "Type": "AWS::AppSync::DataSource",
+            "Properties": {
+              "ApiId": {
+                "Fn::GetAtt": [
+                  "GraphQlApi",
+                  "ApiId"
+                ]
+              },
+              "Name": "NONE",
+              "Type": "NONE"
+            }
+          }
+        },
+        "Outputs": {
+          "ServerlessDeploymentBucketName": {
+            "Value": "serverless-framework-deployments-eu-west-2-b410a5bb-dd35",
+            "Export": {
+              "Name": "sls-clio-appsync-api-debug-staging-ServerlessDeploymentBucketName"
+            }
+          }
+        }
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: clio-appsync-api-debug\r\n\r\nprovider:\r\n  name: aws\r\n\r\nappSync:\r\n  name: BUG-Demo-${sls:stage}\r\n  schema: \r\n    - TestSchema/*.graphql\r\n  authentication:\r\n    type: API_KEY\r\n  additionalAuthentications:\r\n    - type: AWS_IAM\r\n  dataSources:\r\n    NONE:\r\n      type: NONE",
+    "command": [
+      "package"
+    ],
+    "options": {
+      "stage": "staging",
+      "region": "eu-west-2"
+    },
+    "orgId": "45f46257-0a35-49bb-915e-685a304de28d",
+    "orgName": "connexion",
+    "userId": "1XF1gr0Td23yq2wYy3",
+    "userName": "connexion",
+    "serviceProviderAwsAccountId": "875230121557",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null,
+    "compiledCloudFormationTemplate": {
+      "AWSTemplateFormatVersion": "2010-09-09",
+      "Description": "The AWS CloudFormation template for this Serverless application",
+      "Resources": {
+        "GraphQlApi": {
+          "Type": "AWS::AppSync::GraphQLApi",
+          "Properties": {
+            "Name": "BUG-Demo-staging",
+            "XrayEnabled": false,
+            "AuthenticationType": "API_KEY",
+            "AdditionalAuthenticationProviders": [
+              {
+                "AuthenticationType": "AWS_IAM"
+              }
+            ]
+          }
+        },
+        "GraphQlSchema": {
+          "Type": "AWS::AppSync::GraphQLSchema",
+          "Properties": {
+            "Definition": "",
+            "ApiId": {
+              "Fn::GetAtt": [
+                "GraphQlApi",
+                "ApiId"
+              ]
+            }
+          }
+        },
+        "GraphQlDsNONE": {
+          "Type": "AWS::AppSync::DataSource",
+          "Properties": {
+            "ApiId": {
+              "Fn::GetAtt": [
+                "GraphQlApi",
+                "ApiId"
+              ]
+            },
+            "Name": "NONE",
+            "Type": "NONE"
+          }
+        }
+      },
+      "Outputs": {
+        "ServerlessDeploymentBucketName": {
+          "Value": "serverless-framework-deployments-eu-west-2-b410a5bb-dd35",
+          "Export": {
+            "Name": "sls-clio-appsync-api-debug-staging-ServerlessDeploymentBucketName"
+          }
+        }
+      }
+    }
+  }
+}
